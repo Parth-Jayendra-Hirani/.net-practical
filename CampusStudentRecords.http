@@ -1,0 +1,61 @@
+@base = http://localhost:5068
+
+### Health check (200)
+GET {{base}}/api/health
+
+### List all students (200)
+GET {{base}}/api/students
+
+### Search by student name, enrollment number or department (200)
+GET {{base}}/api/students?search=Aarav
+
+### Filter by semester (200)
+GET {{base}}/api/students?semester=5
+
+### Student detail (200)
+GET {{base}}/api/students/1
+
+### Summary report (200)
+GET {{base}}/api/students/summary
+
+### Create a new student (201)
+POST {{base}}/api/students
+Content-Type: application/json
+
+{
+  "enrollmentNumber": "CE-26045",
+  "fullName": "Kavya Joshi",
+  "email": "kavya.joshi@example.edu",
+  "department": "Computer Engineering",
+  "semester": 5,
+  "status": "Active"
+}
+
+### Update student 1 (200)
+PUT {{base}}/api/students/1
+Content-Type: application/json
+
+{
+  "enrollmentNumber": "CE-26021",
+  "fullName": "Aarav Mehta",
+  "email": "aarav.mehta@example.edu",
+  "department": "Computer Engineering",
+  "semester": 6,
+  "status": "Active"
+}
+
+### Delete student 4 (204) - Run only AFTER creating the fourth entry
+DELETE {{base}}/api/students/4
+
+### Validation example: should return 400
+POST {{base}}/api/students
+Content-Type: application/json
+
+{
+  "enrollmentNumber": "A",
+  "fullName": "",
+  "email": "invalid-email",
+  "department": "Computer Engineering",
+  "semester": 99,
+  "status": "Active"
+}

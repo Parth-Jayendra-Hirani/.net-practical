@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Campus Student Records | Practical 10
+  </title>
+  <link href="/styles.css" rel="stylesheet"/>
+  <script defer="" src="/app.js">
+  </script>
+ </head>
+ <body>
+  <div class="app">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="logo">
+      C
+     </div>
+     <div>
+      <strong>
+       Campus
+       <span>
+        Records
+       </span>
+      </strong>
+      <small>
+       STUDENT API • PRACTICAL 10
+      </small>
+     </div>
+    </div>
+    <div class="nav-label">
+     WORKSPACE
+    </div>
+    <a class="nav-link active" href="/">
+     <span>
+      ▦
+     </span>
+     Dashboard
+    </a>
+    <a class="nav-link" href="/api/students" rel="noopener" target="_blank">
+     <span>
+      ↗
+     </span>
+     REST API (JSON)
+    </a>
+    <a class="nav-link" href="/api/health" rel="noopener" target="_blank">
+     <span>
+      ♡
+     </span>
+     Health check
+    </a>
+    <div class="sidebar-bottom">
+     <div class="server-dot">
+     </div>
+     <div>
+      <strong>
+       Local API
+      </strong>
+      <small>
+       ASP.NET Core • .NET 10
+      </small>
+     </div>
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div>
+      <div class="eyebrow">
+       STUDENT MANAGEMENT / OVERVIEW
+      </div>
+      <h1>
+       Student directory
+      </h1>
+      <p>
+       Manage student records using an actual ASP.NET Core REST API.
+      </p>
+     </div>
+     <div class="top-right">
+      <span class="status-pill">
+       ● API CONNECTED
+      </span>
+      <span class="avatar">
+       CE
+      </span>
+     </div>
+    </header>
+    <section aria-label="Summary" class="stats">
+     <div class="stat">
+      <span class="stat-label">
+       Total Students
+      </span>
+      <strong id="totalStudents">
+       —
+      </strong>
+      <small>
+       All enrollment records
+      </small>
+     </div>
+     <div class="stat">
+      <span class="stat-label">
+       Active Students
+      </span>
+      <strong id="activeStudents">
+       —
+      </strong>
+      <small>
+       Currently active
+      </small>
+     </div>
+     <div class="stat">
+      <span class="stat-label">
+       Departments
+      </span>
+      <strong id="departments">
+       —
+      </strong>
+      <small>
+       Distinct disciplines
+      </small>
+     </div>
+     <div class="stat accent">
+      <span class="stat-label">
+       Backend
+      </span>
+      <strong>
+       REST
+      </strong>
+      <small>
+       GET · POST · PUT · DELETE
+      </small>
+     </div>
+    </section>
+    <section class="content-grid">
+     <div class="panel table-panel">
+      <div class="panel-head">
+       <div>
+        <h2>
+         Enrolled students
+        </h2>
+        <p>
+         Search, edit and remove entries.
+        </p>
+       </div>
+       <button class="button secondary" id="refreshButton">
+        ↻ Refresh
+       </button>
+      </div>
+      <div class="filters">
+       <label class="search-wrap">
+        <span>
+         ⌕
+        </span>
+        <input id="search" placeholder="Search by name, roll number or department" type="search"/>
+       </label>
+       <select aria-label="Filter semester" id="semesterFilter">
+        <option value="">
+         All semesters
+        </option>
+        <option value="1">
+         Semester 1
+        </option>
+        <option value="2">
+         Semester 2
+        </option>
+        <option value="3">
+         Semester 3
+        </option>
+        <option value="4">
+         Semester 4
+        </option>
+        <option value="5">
+         Semester 5
+        </option>
+        <option value="6">
+         Semester 6
+        </option>
+        <option value="7">
+         Semester 7
+        </option>
+        <option value="8">
+         Semester 8
+        </option>
+       </select>
+      </div>
+      <div class="table-scroll">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           STUDENT
+          </th>
+          <th>
+           ENROLLMENT
+          </th>
+          <th>
+           SEM
+          </th>
+          <th>
+           STATUS
+          </th>
+          <th>
+           ACTIONS
+          </th>
+         </tr>
+        </thead>
+        <tbody id="studentRows">
+         <tr>
+          <td colspan="5">
+           Loading…
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <p class="table-note" id="tableNote">
+       Records are stored locally in App_Data/students.json.
+      </p>
+     </div>
+     <div class="panel form-panel">
+      <div class="panel-head">
+       <div>
+        <h2 id="formTitle">
+         Add student
+        </h2>
+        <p id="formDescription">
+         POST /api/students
+        </p>
+       </div>
+       <span class="tiny-tag">
+        LIVE API
+       </span>
+      </div>
+      <form id="studentForm">
+       <label>
+        Enrollment number
+        <input maxlength="24" name="enrollmentNumber" placeholder="e.g. CE-26045" required=""/>
+       </label>
+       <label>
+        Full name
+        <input maxlength="80" name="fullName" placeholder="Enter student name" required=""/>
+       </label>
+       <label>
+        Email address
+        <input name="email" placeholder="student@example.edu" required="" type="email"/>
+       </label>
+       <label>
+        Department
+        <input name="department" placeholder="Computer Engineering" required=""/>
+       </label>
+       <div class="two-col">
+        <label>
+         Semester
+         <select name="semester" required="">
+          <option value="1">
+           1
+          </option>
+          <option value="2">
+           2
+          </option>
+          <option value="3">
+           3
+          </option>
+          <option value="4">
+           4
+          </option>
+          <option selected="" value="5">
+           5
+          </option>
+          <option value="6">
+           6
+          </option>
+          <option value="7">
+           7
+          </option>
+          <option value="8">
+           8
+          </option>
+         </select>
+        </label>
+        <label>
+         Status
+         <select name="status" required="">
+          <option>
+           Active
+          </option>
+          <option>
+           On Leave
+          </option>
+          <option>
+           Graduated
+          </option>
+         </select>
+        </label>
+       </div>
+       <div class="form-actions">
+        <button class="button primary" id="saveButton" type="submit">
+         + Create student
+        </button>
+        <button class="button secondary" hidden="" id="cancelButton" type="button">
+         Cancel edit
+        </button>
+       </div>
+      </form>
+     </div>
+    </section>
+    <section class="api-footer">
+     <div>
+      <strong>
+       API EXPLORER
+      </strong>
+      <p>
+       Use the bundled
+       <code>
+        CampusStudentRecords.http
+       </code>
+       file inside Visual Studio to test response status codes and JSON.
+      </p>
+     </div>
+     <code>
+      http://localhost:5068/api/students
+     </code>
+    </section>
+    <div aria-live="polite" class="toast" id="toast" role="status">
+    </div>
+   </main>
+  </div>
+ </body>
+</html>
+
