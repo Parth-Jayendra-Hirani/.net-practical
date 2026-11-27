@@ -1,0 +1,21 @@
+@model BookingInput
+@{
+    ViewData["Title"] = "New Reservation";
+}
+<section class="form-heading"><a class="back" asp-action="Index">← Back to dashboard</a><div class="eyebrow">NEW RESOURCE RESERVATION</div><h1>Make room for<br /><em>your next idea.</em></h1><p>Choose a campus resource and a time slot. If it overlaps an existing active reservation, the system will ask you to choose another slot.</p></section>
+<div class="form-layout">
+  <div class="form-panel">
+    <form asp-action="Create" method="post">
+      <div asp-validation-summary="All" class="validation-summary"></div>
+      <div class="form-section-title">01 / Student details</div>
+      <div class="form-row"><div class="field"><label asp-for="StudentName">Full name</label><input asp-for="StudentName" placeholder="e.g. Dev Mehta" /><span asp-validation-for="StudentName"></span></div><div class="field"><label asp-for="EnrollmentNumber">Enrollment number</label><input asp-for="EnrollmentNumber" placeholder="e.g. CE26041" /><span asp-validation-for="EnrollmentNumber"></span></div></div>
+      <div class="form-section-title">02 / Resource & schedule</div>
+      <div class="field"><label asp-for="CampusResourceId">Campus resource</label><select asp-for="CampusResourceId" asp-items="ViewBag.ResourceOptions"><option value="0">Select a room, lab or equipment</option></select><span asp-validation-for="CampusResourceId"></span></div>
+      <div class="form-row"><div class="field"><label asp-for="StartAt">Start date and time</label><input asp-for="StartAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" /><span asp-validation-for="StartAt"></span></div><div class="field"><label asp-for="EndAt">End date and time</label><input asp-for="EndAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" /><span asp-validation-for="EndAt"></span></div></div>
+      <div class="form-section-title">03 / Purpose</div>
+      <div class="field"><label asp-for="Purpose">What will you use it for?</label><textarea asp-for="Purpose" rows="4" placeholder="Describe your workshop, project or academic activity"></textarea><span asp-validation-for="Purpose"></span></div>
+      <div class="form-buttons"><button type="submit" class="btn btn-primary">Submit reservation →</button><a asp-action="Index" class="clear">Cancel</a></div>
+    </form>
+  </div>
+  <aside class="help-panel"><div class="eyebrow">BOOKING POLICY</div><h3>Before you reserve</h3><div class="help-item"><b>01</b><p>Reservations must start in the future.</p></div><div class="help-item"><b>02</b><p>Maximum reservation length: eight hours.</p></div><div class="help-item"><b>03</b><p>Overlapping active bookings are automatically blocked.</p></div><div class="help-item"><b>04</b><p>New requests begin as Pending and can be approved by the demo reviewer.</p></div><p class="demo-warning">Classroom demonstration only: the reviewer buttons do not implement user authentication.</p></aside>
+</div>

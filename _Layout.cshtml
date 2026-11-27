@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] · CampusPilot</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page-shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="ResourceBookings" asp-action="Index"><span class="brand-symbol">✦</span><span>Campus<span class="brand-accent">Pilot</span><small>SMART CAMPUS PORTAL</small></span></a>
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="nav">
+                <a asp-controller="ResourceBookings" asp-action="Index"><span class="nav-icon">▦</span> Booking dashboard</a>
+                <a asp-controller="ResourceBookings" asp-action="Create"><span class="nav-icon">＋</span> Reserve a resource</a>
+                <a href="/api/resources" target="_blank" rel="noopener"><span class="nav-icon">⌘</span> Resources API</a>
+                <a href="/api/bookings" target="_blank" rel="noopener"><span class="nav-icon">↗</span> Bookings API</a>
+            </nav>
+            <div class="sidebar-note"><span class="pulse"></span><strong>System operational</strong><p>MVC · SQLite · REST API</p></div>
+        </aside>
+        <div class="content-pane">
+            <header class="topbar"><span>FACILITY MANAGEMENT <b>/</b> RESOURCE BOOKINGS</span><span class="semester-chip">PRACTICAL 11 · .NET 10</span></header>
+            <main class="container">
+                @if (TempData["Notice"] is string notice) { <div class="flash success">✓ @notice</div> }
+                @if (TempData["Warning"] is string warning) { <div class="flash warning">! @warning</div> }
+                @RenderBody()
+            </main>
+            <footer class="footer">CampusPilot · Smart Campus Service Portal <span>Built with ASP.NET Core MVC</span></footer>
+        </div>
+    </div>
+</body>
+</html>

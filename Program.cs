@@ -1,28 +1,31 @@
-using CampusStudentRecords.Api.Middleware;
-using CampusStudentRecords.Api.Repositories;
+using CampusPilot.Data;
+using CampusPilot.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<BookingService>();
 
-// Add API controllers and the data store to dependency injection.
-builder.Services.AddControllers();
-builder.Services.AddSingleton<IStudentRepository, JsonStudentRepository>();
+var dataDirectory = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+Directory.CreateDirectory(dataDirectory);
+var databasePath = Path.Combine(dataDirectory, "campuspilot.db");
+builder.Services.AddDbContext<CampusDbContext>(options =>
+    options.UseSqlite($"Data Source={databasePath}"));
 
 var app = builder.Build();
-
-// Order matters: the first middleware wraps everything after it.
-app.UseMiddleware<RequestAuditMiddleware>();
-app.UseMiddleware<ApiErrorMiddleware>();
-
-// Serve our simple, optional web dashboard at http://localhost:5068/.
-app.UseDefaultFiles();
 app.UseStaticFiles();
-
+app.UseRouting();
 app.MapControllers();
-app.MapGet("/api/health", () => Results.Ok(new
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=ResourceBookings}/{action=Index}/{id?}");
+
+// Create the local SQLite database and populate only the resource catalog.
+using (var scope = app.Services.CreateScope())
 {
-    status = "Healthy",
-    application = "Campus Student Records API",
-    serverTimeUtc = DateTime.UtcNow
-}));
+    var db = scope.ServiceProvider.GetRequiredService<CampusDbContext>();
+    await db.Database.EnsureCreatedAsync();
+    await CampusSeed.SeedAsync(db);
+}
 
 app.Run();

@@ -1,0 +1,43 @@
+@host = http://localhost:5176
+
+### Resource catalog (GET)
+GET {{host}}/api/resources
+
+### Current booking list (GET)
+GET {{host}}/api/bookings
+
+### Create booking (POST) — resource 1, an example future time slot.
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{
+  "campusResourceId": 1,
+  "studentName": "Dev Mehta",
+  "enrollmentNumber": "CE26041",
+  "purpose": "Prototype planning and testing session",
+  "startAt": "2030-02-20T10:00:00",
+  "endAt": "2030-02-20T11:00:00"
+}
+
+### Try the exact same POST a second time: expect 409 Conflict.
+### Get one booking; use the ID returned by the POST response.
+GET {{host}}/api/bookings/1
+
+### Approve a pending booking (PATCH)
+PATCH {{host}}/api/bookings/1/status
+Content-Type: application/json
+
+{
+  "status": "Approved"
+}
+
+### Mark the approved booking as completed (PATCH)
+PATCH {{host}}/api/bookings/1/status
+Content-Type: application/json
+
+{
+  "status": "Completed"
+}
+
+### Filter bookings (GET)
+GET {{host}}/api/bookings?status=Completed
